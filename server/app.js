@@ -35,7 +35,6 @@ const PORT = process.env.PORT || 5000;
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests with no origin (like Postman or server-to-server)
       if (!origin) return callback(null, true);
 
       if (allowedOrigins.includes(origin)) {
@@ -69,4 +68,5 @@ app.use("/api/shop/order", shopOrderRouter);
 app.use("/api/shop/review", shopReviewRouter);
 app.use("/api", userRoutes);
 app.use("/api/common/feature", commonFeatureRouter);
-app.listen(PORT, () => console.log(`server is running on port ${PORT}`));
+// app.listen(PORT, () => console.log(`server is running on port ${PORT}`));
+module.exports = app;
